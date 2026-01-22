@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>FINDMATE — найди своё хобби</title>
+
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header img {
+    width: 110px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    color: #1b3fa6;
+    margin: 0;
+    font-size: 36px;
+}
+
+.header p {
+    color: #555;
+}
+
+.question {
+    margin-bottom: 28px;
+}
+
+.question p {
+    font-weight: 600;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.answer {
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.25s;
+    background: #fafafa;
+}
+
+.answer:hover {
+    transform: translateY(-3px);
+    border-color: #1b3fa6;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+input[type="radio"]:checked + .answer {
+    background: linear-gradient(135deg, #1b3fa6, #3f6ae1);
+    color: white;
+    border-color: #1b3fa6;
+}
+
+button {
+    display: block;
+    margin: 45px auto;
+    padding: 18px 50px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(135deg, #1b3fa6, #3f6ae1);
+    color: white;
+    cursor: pointer;
+}
+
+#result {
+    display: none;
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #f2f6ff;
+    font-size: 18px;
+}
+
+.tg-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 26px;
+    background: #229ED9;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+    <img src="logo.png" alt="FINDMATE">
+    <h1>FINDMATE</h1>
+    <p>Тест для подбора хобби и единомышленников</p>
+</div>
+
+<form id="quiz">
+
+<!-- ВОПРОСЫ -->
+<div class="question"><p>1. Как ты чаще всего проводишь свободный вечер?</p><div class="answers">
+<label><input type="radio" name="q1" value="creative"><div class="answer">🎨 За творческим занятием</div></label>
+<label><input type="radio" name="q1" value="tech"><div class="answer">💻 За компьютером</div></label>
+<label><input type="radio" name="q1" value="active"><div class="answer">🏃 В движении</div></label>
+<label><input type="radio" name="q1" value="social"><div class="answer">🗣 С людьми</div></label>
+<label><input type="radio" name="q1" value="intellectual"><div class="answer">📖 В тишине</div></label>
+</div></div>
+
+<div class="question"><p>2. Что из этого тебе ближе?</p><div class="answers">
+<label><input type="radio" name="q2" value="creative"><div class="answer">✨ Придумывать идеи</div></label>
+<label><input type="radio" name="q2" value="tech"><div class="answer">🧠 Решать задачи</div></label>
+<label><input type="radio" name="q2" value="active"><div class="answer">🔥 Испытывать адреналин</div></label>
+<label><input type="radio" name="q2" value="social"><div class="answer">👥 Общаться</div></label>
+<label><input type="radio" name="q2" value="intellectual"><div class="answer">📊 Анализировать</div></label>
+</div></div>
+
+<div class="question"><p>3. В школе тебе больше нравятся:</p><div class="answers">
+<label><input type="radio" name="q3" value="creative"><div class="answer">🎭 Творческие задания</div></label>
+<label><input type="radio" name="q3" value="tech"><div class="answer">📐 Точные науки</div></label>
+<label><input type="radio" name="q3" value="active"><div class="answer">⚽ Физкультура</div></label>
+<label><input type="radio" name="q3" value="social"><div class="answer">🗨 Проекты в группе</div></label>
+<label><input type="radio" name="q3" value="intellectual"><div class="answer">📚 Теория и тексты</div></label>
+</div></div>
+
+<div class="question"><p>4. Какой подарок тебя обрадует больше?</p><div class="answers">
+<label><input type="radio" name="q4" value="creative"><div class="answer">🖌 Материалы для творчества</div></label>
+<label><input type="radio" name="q4" value="tech"><div class="answer">🖥 Гаджет</div></label>
+<label><input type="radio" name="q4" value="active"><div class="answer">🎽 Спортивная вещь</div></label>
+<label><input type="radio" name="q4" value="social"><div class="answer">🎤 Билет на событие</div></label>
+<label><input type="radio" name="q4" value="intellectual"><div class="answer">📘 Книга</div></label>
+</div></div>
+
+<div class="question"><p>5. Тебе комфортнее работать:</p><div class="answers">
+<label><input type="radio" name="q5" value="creative"><div class="answer">🎨 В своём стиле</div></label>
+<label><input type="radio" name="q5" value="tech"><div class="answer">🛠 По инструкции</div></label>
+<label><input type="radio" name="q5" value="active"><div class="answer">🏃 На практике</div></label>
+<label><input type="radio" name="q5" value="social"><div class="answer">🤝 В команде</div></label>
+<label><input type="radio" name="q5" value="intellectual"><div class="answer">🧘 Самостоятельно</div></label>
+</div></div>
+
+<button type="button" onclick="showResult()">Узнать результат</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+function showResult(){
+let scores = {creative:0, tech:0, active:0, social:0, intellectual:0};
+document.querySelectorAll('input[type="radio"]:checked').forEach(a => scores[a.value]++);
+let max = Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+let r = document.getElementById('result');
+r.style.display='block';
+
+let texts={
+creative:`🎨 <b>Творческая сфера</b><br><br>Рисование, музыка, дизайн, фотография.<br><a class="tg-btn" href="https://t.me/+ER1JnGrbWFc0MzRi" target="_blank">Telegram</a>`,
+tech:`💻 <b>Техническая сфера</b><br><br>Программирование, монтаж, 3D.<br><a class="tg-btn" href="https://t.me/+TM4aITRey0E4OGQy" target="_blank">Telegram</a>`,
+active:`⚽ <b>Активная сфера</b><br><br>Спорт, танцы, туризм.<br><a class="tg-btn" href="https://t.me/+nJaiADgbO2M0NmFi" target="_blank">Telegram</a>`,
+intellectual:`📚 <b>Спокойная сфера</b><br><br>Чтение, языки, шахматы.<br><a class="tg-btn" href="https://t.me/+Qp6U5QsRBzQ3OGEy" target="_blank">Telegram</a>`,
+social:`🗣 <b>Социальная сфера</b><br><br>Блогинг, общение, волонтёрство.<br><a class="tg-btn" href="https://t.me/+ZCFFISXN0-A2Y2Qy" target="_blank">Telegram</a>`
+};
+
+r.innerHTML=texts[max];
+}
+</script>
+</body>
+</html>
